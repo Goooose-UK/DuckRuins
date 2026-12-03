@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DuckRuins — The Fifth Wall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">A BRUTAL BOSS-RUSH STORY</p>
+        <h1>DUCK<span>RUINS</span></h1>
+      </div>
+      <button id="soundButton" type="button">Sound: On</button>
+    </header>
+
+    <section class="frame">
+      <canvas id="game" width="800" height="600" aria-label="DuckRuins game"></canvas>
+
+      <div id="story" class="overlay">
+        <p id="chapter" class="eyebrow"></p>
+        <h2 id="storyTitle"></h2>
+        <p id="storyText"></p>
+        <button id="continue" type="button">Enter the arena</button>
+      </div>
+
+      <div id="end" class="overlay hidden">
+        <p class="eyebrow">DUCKRUINS</p>
+        <h2 id="endTitle"></h2>
+        <p id="endText"></p>
+        <button id="restart" type="button">Try again</button>
+      </div>
+    </section>
+
+    <footer>
+      <span><kbd>WASD</kbd> / <kbd>←↑↓→</kbd> Move</span>
+      <span><kbd>SPACE</kbd> Strike</span>
+      <span><kbd>X</kbd> Focus (limited heals)</span>
+      <span><kbd>ENTER</kbd> Continue</span>
+    </footer>
+
+    <p id="status" aria-live="polite"></p>
+    <audio id="bossMusic" src="assets/bossmusic.mp4" loop preload="auto"></audio>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
