@@ -3,48 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DuckRuins — The Fifth Wall</title>
+  <meta name="theme-color" content="#100c1a">
+  <title>DUCKRUINS: Bell Below</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="shell">
-    <header>
-      <div>
-        <p class="eyebrow">A BRUTAL BOSS-RUSH STORY</p>
-        <h1>DUCK<span>RUINS</span></h1>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DuckRuins home">
+        <span class="brand-mark">◆</span>
+        <span>DUCK<span class="gold">RUINS</span></span>
+      </a>
+      <div class="top-actions">
+        <span id="saveStatus" class="save-status">Ready</span>
+        <button id="soundToggle" class="small-button" type="button" aria-pressed="true">♫ SOUND ON</button>
       </div>
-      <button id="soundButton" type="button">Sound: On</button>
     </header>
 
-    <section class="frame">
-      <canvas id="game" width="800" height="600" aria-label="DuckRuins game"></canvas>
+    <section id="gameShell" class="game-shell">
+      <canvas id="game" width="960" height="640" aria-label="DuckRuins game arena"></canvas>
 
-      <div id="story" class="overlay">
-        <p id="chapter" class="eyebrow"></p>
-        <h2 id="storyTitle"></h2>
-        <p id="storyText"></p>
-        <button id="continue" type="button">Enter the arena</button>
-      </div>
+      <section id="titleScreen" class="screen title-screen">
+        <div class="title-art" aria-hidden="true">
+          <div class="title-moon"></div>
+          <div class="title-ruin"></div>
+          <div class="title-duck">●</div>
+        </div>
+        <div class="title-copy">
+          <p class="overline">AN UNREASONABLE BOSS-RUSH ADVENTURE</p>
+          <h1>DUCK<span class="gold">RUINS</span></h1>
+          <p class="subtitle">The Bell Below</p>
+          <p class="description">
+            Beneath a drowned kingdom, an ancient bell rings for the first time
+            in a thousand years. One small duck answers.
+          </p>
+          <button id="playButton" class="primary-button" type="button">BEGIN THE DESCENT</button>
+          <div class="title-links">
+            <button class="text-button" data-open-panel="settingsPanel" type="button">Settings</button>
+            <span>·</span>
+            <button class="text-button" data-open-panel="helpPanel" type="button">How to play</button>
+            <span>·</span>
+            <button id="eraseSaveButton" class="text-button danger-text" type="button">Erase save</button>
+          </div>
+          <p id="continueHint" class="continue-hint"></p>
+        </div>
+        <p class="title-footer">A STORY ABOUT COURAGE, BAD OMENS, AND VERY RUDE BIRDS</p>
+      </section>
 
-      <div id="end" class="overlay hidden">
-        <p class="eyebrow">DUCKRUINS</p>
-        <h2 id="endTitle"></h2>
-        <p id="endText"></p>
-        <button id="restart" type="button">Try again</button>
+      <section id="storyScreen" class="screen story-screen hidden">
+        <div class="story-card">
+          <p id="storyChapter" class="overline">CHAPTER ONE</p>
+          <h2 id="storyTitle">The Bell Below</h2>
+          <div id="storyText" class="story-text"></div>
+          <p id="storyAside" class="story-aside"></p>
+          <button id="storyContinue" class="primary-button" type="button">CONTINUE</button>
+        </div>
+      </section>
+
+      <section id="pauseScreen" class="screen pause-screen hidden">
+        <div class="modal-card">
+          <p class="overline">THE WORLD HOLDS ITS BREATH</p>
+          <h2>PAUSED</h2>
+          <button id="resumeButton" class="primary-button" type="button">RESUME</button>
+          <button class="secondary-button" data-open-panel="settingsPanel" type="button">SETTINGS</button>
+          <button id="quitButton" class="secondary-button" type="button">RETURN TO TITLE</button>
+        </div>
+      </section>
+
+      <section id="settingsPanel" class="screen modal-screen hidden">
+        <div class="modal-card settings-card">
+          <button class="close-button" data-close-panel="settingsPanel" type="button" aria-label="Close settings">×</button>
+          <p class="overline">MAKE THE RUINS YOURS</p>
+          <h2>SETTINGS</h2>
+
+          <label class="setting-row">
+            <span><strong>Music</strong><small>Boss and exploration soundtrack</small></span>
+            <input id="musicSetting" type="checkbox" checked>
+          </label>
+          <label class="setting-row">
+            <span><strong>Sound effects</strong><small>Hits, attacks, menus, and healing</small></span>
+            <input id="sfxSetting" type="checkbox" checked>
+          </label>
+          <label class="setting-row">
+            <span><strong>Reduced motion</strong><small>Less screen shake and fewer visual effects</small></span>
+            <input id="motionSetting" type="checkbox">
+          </label>
+          <label class="setting-row">
+            <span><strong>High contrast</strong><small>Brighter bullets and arena borders</small></span>
+            <input id="contrastSetting" type="checkbox">
+          </label>
+          <label class="setting-row">
+            <span><strong>Difficulty</strong><small>Changes damage and bullet speed</small></span>
+            <select id="difficultySetting">
+              <option value="story">Story</option>
+              <option value="normal">Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span><strong>Music volume</strong><small>Background track level</small></span>
+            <input id="volumeSetting" type="range" min="0" max="100" value="45">
+          </label>
+          <p class="modal-note">Settings save automatically on this device.</p>
+        </div>
+      </section>
+
+      <section id="helpPanel" class="screen modal-screen hidden">
+        <div class="modal-card">
+          <button class="close-button" data-close-panel="helpPanel" type="button" aria-label="Close help">×</button>
+          <p class="overline">FIELD NOTES</p>
+          <h2>HOW TO PLAY</h2>
+          <div class="help-list">
+            <p><kbd>WASD</kbd> or <kbd>ARROWS</kbd> — move around the arena.</p>
+            <p><kbd>SPACE</kbd> — strike when close to the boss.</p>
+            <p><kbd>X</kbd> — use a focus charge to restore health.</p>
+            <p><kbd>ESC</kbd> — pause. Press it again to resume.</p>
+            <p>Dodge the patterns, look for safe gaps, and use the entire arena.</p>
+            <p>Bosses change phases as their health drops. Checkpoints save after each victory.</p>
+          </div>
+          <button class="primary-button" data-close-panel="helpPanel" type="button">GOT IT</button>
+        </div>
+      </section>
+
+      <section id="gameOverScreen" class="screen hidden">
+        <div class="modal-card">
+          <p class="overline">THE RUINS KEEP THEIR SECRETS</p>
+          <h2 id="gameOverTitle">THE DUCK HAS FALLEN</h2>
+          <p id="gameOverText">Take a breath. The checkpoint is waiting.</p>
+          <button id="retryButton" class="primary-button" type="button">TRY AGAIN</button>
+          <button id="gameOverTitleButton" class="secondary-button" type="button">RETURN TO TITLE</button>
+        </div>
+      </section>
+
+      <section id="endingScreen" class="screen hidden">
+        <div class="modal-card ending-card">
+          <p class="overline">THE LAST NOTE</p>
+          <h2 id="endingTitle">THE BELL FALLS SILENT</h2>
+          <p id="endingText"></p>
+          <button id="endingTitleButton" class="primary-button" type="button">RETURN TO TITLE</button>
+        </div>
+      </section>
+
+      <div id="touchControls" class="touch-controls" aria-label="Touch controls">
+        <div class="dpad">
+          <button data-move="up" aria-label="Move up">▲</button>
+          <button data-move="left" aria-label="Move left">◀</button>
+          <button data-move="down" aria-label="Move down">▼</button>
+          <button data-move="right" aria-label="Move right">▶</button>
+        </div>
+        <div class="touch-actions">
+          <button id="touchFocus" aria-label="Use focus">FOCUS</button>
+          <button id="touchStrike" aria-label="Strike">STRIKE</button>
+        </div>
       </div>
     </section>
 
-    <footer>
+    <footer class="helpbar">
       <span><kbd>WASD</kbd> / <kbd>←↑↓→</kbd> Move</span>
       <span><kbd>SPACE</kbd> Strike</span>
-      <span><kbd>X</kbd> Focus (limited heals)</span>
-      <span><kbd>ENTER</kbd> Continue</span>
+      <span><kbd>X</kbd> Focus</span>
+      <span><kbd>ESC</kbd> Pause</span>
+      <span id="checkpointLabel">CHECKPOINT: MARSH GATE</span>
     </footer>
-
-    <p id="status" aria-live="polite"></p>
-    <audio id="bossMusic" src="assets/bossmusic.mp4" loop preload="auto"></audio>
   </main>
 
+  <audio id="bossMusic" src="assets/bossmusic.mp3" loop preload="auto"></audio>
   <script src="game.js"></script>
 </body>
 </html>
